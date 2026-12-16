@@ -54,6 +54,7 @@ title: "TODO-01 -- Network Tools"
 - [ ] List the needed `iphlpapi` and `ws2_32` calls in Impossible SDK's `abi/tiers.json` with the reason. Done when: a tier 0 program that uses one is refused. Cheaper substitute: an unchecked program.
 - [ ] Resolve names and print IPv4 and IPv6 addresses in `common/net.c`. Done when: the RFC 5952 table passes. Cheaper substitute: IPv4 only.
 - [ ] Report each Windows network error in one line. Done when: an unknown name, no network and a refused address have their own text and exit code 1. Cheaper substitute: the number alone.
+- [ ] Move the pin to an Impossible SDK commit of 2026-12-16 or later (`a5ddf3e` is the first one tried). Programs no longer link kernel32 there, so every Windows call in `src/` and `common/` goes through the SDK; ask `impossible/apps` for each call it does not offer yet. Done when: `python3 ../SDK/tools/app_build.py .` passes on the new pin.
 - [ ] Commit: `command: network calls`
 
 **Test checkpoint:** `python3 ../SDK/tools/prove.py .` exits 0 after the commit (the file tests run on Windows only) and the new tests fail when their production change is reverted.

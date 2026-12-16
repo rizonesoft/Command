@@ -8,11 +8,11 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 1: Tools
 
-Sections: 11 | Checklist items: 44
+Sections: 11 | Checklist items: 45
 
 | Status | Reference  | Deliverable                   | Needs        | Items |
 | ------ | ---------- | ----------------------------- | ------------ | ----- |
-| [ ]    | D01 T01 §1 | Network calls in the SDK list | windows-host | 4     |
+| [ ]    | D01 T01 §1 | Network calls in the SDK list | windows-host | 5     |
 | [ ]    | D01 T01 §2 | ping                          | windows-host | 4     |
 | [ ]    | D01 T01 §3 | tracert and pathping          | windows-host | 4     |
 | [ ]    | D01 T01 §4 | ipconfig, getmac and hostname | windows-host | 4     |
@@ -26,4 +26,4 @@ Sections: 11 | Checklist items: 44
 
 Progress: 0/11 verified sections, 5 ready to run now.
 
-Checklist: 0/44 items completed (includes Commit items).
+Checklist: 0/45 items completed (includes Commit items).

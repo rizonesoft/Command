@@ -18,9 +18,37 @@ import unittest.mock
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 TEMPLATES = SCRIPTS.parent
-IN_KIT = TEMPLATES.name == "templates" and TEMPLATES.parent.name == "unattended"
+# The SDK's own tree: the kit's templates in Conclave-SDK (kits/unattended/templates beside forge.py), never a project
+# that happens to sit in folders of those names.
+IN_KIT = (TEMPLATES.name == "templates" and TEMPLATES.parent.name == "unattended"
+          and TEMPLATES.parent.parent.name == "kits" and (TEMPLATES.parent.parent.parent / "forge.py").is_file())
 # The todo kit's guard and hook files: the todo kit's templates in the SDK, the project's own once installed.
 TODO = TEMPLATES.parent.parent / "todo" / "templates" if IN_KIT else TEMPLATES
+PROJECT = TEMPLATES  # an installed project; in the SDK every agent is installed
+AGENT_FOLDERS = {"agy": ".agents", "claude": ".claude", "codex": ".codex"}
+
+
+def installed_agents(kit: str) -> frozenset[str]:
+    """The agents whose copies of `kit` this tree holds: all three in the SDK's templates; in an installed project
+    the `kits.<kit>.agents` that forge wrote to its `.conclave/kits.json`. A missing or invalid record is an error,
+    never an empty set, which would pass every copy check while checking nothing."""
+    if IN_KIT:
+        return frozenset(AGENT_FOLDERS)
+    record = PROJECT / ".conclave" / "kits.json"
+    try:
+        agents = json.loads(record.read_text(encoding="utf-8"))["kits"][kit]["agents"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise RuntimeError(f"{record}: no agents recorded for the {kit} kit ({exc!r}): "
+                           f"run `python forge.py record <project> {kit}` from Conclave-SDK") from exc
+    if (not isinstance(agents, list) or not agents or not all(isinstance(a, str) for a in agents)
+            or agents != sorted(set(agents)) or not set(agents) <= set(AGENT_FOLDERS)):
+        raise RuntimeError(f"{record}: kits.{kit}.agents is {agents!r}, not a sorted list of distinct names from "
+                           f"{sorted(AGENT_FOLDERS)}: "
+                           f"run `python forge.py record <project> {kit}` from Conclave-SDK")
+    return frozenset(agents)
+
+
+HOOK_AGENTS = installed_agents("todo")  # the hook copies are the todo kit's
 _spec = importlib.util.spec_from_file_location("unattended_preflight", SCRIPTS / "unattended-preflight.py")
 assert _spec is not None and _spec.loader is not None
 pre = importlib.util.module_from_spec(_spec)
@@ -35,7 +63,7 @@ posix_only = unittest.skipUnless(os.name == "posix", "process groups and tmux: r
 
 def windowless():
     """No console window of its own for any process a test starts on Windows (a console child of a parent with
-    none opens one over the owner's work: 2026-11-12, Office's launcher tests flashed 5 to 10); 0 elsewhere."""
+    none opens one over the owner's work: 2026-11-12, launcher tests flashed 5 to 10); 0 elsewhere."""
     return subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 
 
@@ -79,6 +107,9 @@ class Fixture(unittest.TestCase):
                                                                  encoding="utf-8")
 
     def seed(self, agent_file):
+        agent = next(a for a, folder in AGENT_FOLDERS.items() if agent_file.startswith(folder + "/"))
+        if agent not in HOOK_AGENTS:
+            self.skipTest(f"the todo kit is not installed for {agent} here ({agent_file})")
         (self.root / "scripts").mkdir(exist_ok=True)
         for script in ("campaign_guard.py", "codex-campaign-hook.py", "codex-hook-trust.py"):
             shutil.copyfile(TODO / "scripts" / script, self.root / "scripts" / script)
@@ -319,7 +350,9 @@ class HookCheckTest(Fixture):
         return unittest.mock.patch.object(pre, "check_codex_trust", lambda root, report: None)
 
     def test_a_seeded_install_passes_for_each_agent(self):
-        for agent, hook_file in pre.AGENT_HOOK_FILE.items():
+        self.assertEqual(set(pre.AGENT_HOOK_FILE), set(AGENT_FOLDERS))
+        for agent in sorted(HOOK_AGENTS):
+            hook_file = pre.AGENT_HOOK_FILE[agent]
             with self.subTest(agent=agent):
                 self.seed(hook_file)
                 with self.without_trust():
@@ -509,7 +542,7 @@ class ProfileCommandsTest(Fixture):
     def check(self, *checks):
         report = self.report()
         pre.check_profile_commands(self.root, {**PROFILE, "preflight": list(checks)}, report)
-        return self.lines(report)
+        return [line for line in self.lines(report) if not line.startswith("RUN ")]
 
     def test_each_outcome_is_one_line(self):
         lines = self.check(
@@ -520,6 +553,17 @@ class ProfileCommandsTest(Fixture):
         self.assertEqual(lines[:3], ["PASS check ok: exit 0: all good", "FAIL check bad: exit 3: broken",
                                      "PASS check quiet: exit 0: no output"])
         self.assertTrue(lines[3].startswith("FAIL check absent: exit 127: could not start /no/such/program"), lines)
+
+    def test_a_check_is_announced_before_it_runs(self):
+        # 2026-11-24: a build check runs for a minute with nothing to say; its start is said, with its limit.
+        report = self.report()
+        seen = []
+        with unittest.mock.patch.object(pre, "run_check", lambda *a: seen.extend(self.lines(report)) or (0, "done")):
+            pre.check_profile_commands(self.root, {**PROFILE, "preflight": [
+                {"name": "build", "command": ["true"], "timeout_seconds": 900}]}, report)
+        self.assertEqual(seen, ["RUN check build: up to 900s"])
+        self.assertEqual(self.lines(report), ["RUN check build: up to 900s", "PASS check build: exit 0: done"])
+        self.assertFalse(report.failed)
 
     def test_a_check_runs_from_the_root_with_its_arguments_as_listed(self):
         lines = self.check({"name": "where", "command": self.command(
@@ -592,7 +636,7 @@ class ProfileCommandsTest(Fixture):
                 pre.run_check({"name": "slow", "command": self.command(script), "timeout_seconds": 60}, self.root)
         self.assertTrue(wait_gone(int(pid_file.read_text())), "an interrupted check's child outlived it")
 
-    def test_a_ready_fixture_prints_only_pass_lines_and_exits_0(self):
+    def test_a_ready_fixture_prints_no_fail_line_and_exits_0(self):
         self.seed(".claude/settings.json")
         self.write_profile(preflight=[{"name": "true", "command": ["true"], "timeout_seconds": 30}])
         git(self.root, "add", "-A")
@@ -604,7 +648,7 @@ class ProfileCommandsTest(Fixture):
                 unittest.mock.patch.object(pre, "disk_free_gb", return_value=500.0):
             code, lines = self.run_preflight()
         self.assertEqual(code, 0, lines)
-        self.assertTrue(lines and all(line.startswith("PASS ") for line in lines), lines)
+        self.assertTrue(lines and all(line.startswith(("PASS ", "RUN ")) for line in lines), lines)
         names = self.names(lines)
         for name in ("PASS profile", "PASS git-clean", "PASS campaign-guard", "PASS tool tmux", "PASS stop-hook",
                      "PASS guard-self-test", "PASS disk", "PASS memory", "PASS check true"):

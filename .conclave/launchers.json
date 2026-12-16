@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "title": null,
-  "icon": null,
-  "agents": ["claude"],
+  "title": "Impossible Command",
+  "icon": "identity/icon-256.png",
+  "agents": ["claude", "agy", "codex"],
   "skip_permissions": false,
   "links": []
 }
