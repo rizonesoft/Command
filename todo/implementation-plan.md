@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 1: Tools
 
-Sections: 11 | Checklist items: 45
+Sections: 12 | Checklist items: 49
 
 | Status | Reference  | Deliverable                   | Needs        | Items |
 | ------ | ---------- | ----------------------------- | ------------ | ----- |
@@ -18,12 +18,13 @@ Sections: 11 | Checklist items: 45
 | [ ]    | D01 T01 §4 | ipconfig, getmac and hostname | windows-host | 4     |
 | [ ]    | D01 T01 §5 | netstat, arp and route        | windows-host | 4     |
 | [ ]    | D01 T01 §6 | nslookup                      | windows-host | 4     |
+| [ ]    | D01 T01 §7 | Speed and resource limits     | windows-host | 4     |
 | [ ]    | D02 T01 §1 | find and findstr              | windows-host | 4     |
 | [ ]    | D02 T01 §2 | sort, more and clip           | windows-host | 4     |
 | [ ]    | D02 T01 §3 | fc, comp and where            | windows-host | 4     |
 | [ ]    | D02 T01 §4 | tree, attrib and xcopy        | windows-host | 4     |
 | [ ]    | D02 T01 §5 | robocopy                      | windows-host | 4     |
 
-Progress: 0/11 verified sections, 5 ready to run now.
+Progress: 0/12 verified sections, 5 ready to run now.
 
-Checklist: 0/45 items completed (includes Commit items).
+Checklist: 0/49 items completed (includes Commit items).

@@ -37,6 +37,7 @@ title: "TODO-01 -- Network Tools"
 | 4 | §4 | ipconfig, getmac and hostname | §1 | [ ] |
 | 5 | §5 | netstat, arp and route | §1 | [ ] |
 | 6 | §6 | nslookup | §1 | [ ] |
+| 7 | §7 | Speed and resource limits | §1 | [ ] |
 
 ## 1. Network calls in the SDK list
 
@@ -158,6 +159,36 @@ Questions to a named server over UDP and TCP, with the common record types.
 - [ ] Commit: `command: nslookup`
 
 **Test checkpoint:** `python3 ../SDK/tools/prove.py .` exits 0 after the commit (the file tests run on Windows only) and the new tests fail when their production change is reverted.
+
+## 7. Speed and resource limits
+
+Operator, 2026-12-22 20:44: "Speed tests and low resource usage tests should be build into all Impossible repos."
+
+Impossible SDK owns the shared check in `tools/app_build.py` and its first limits. It has no window to watch here, so this section measures the work itself. When the pinned SDK has no such check, move the pin; when no SDK commit has it, ask `impossible/apps` and go on with the next row.
+
+| Limit | At most |
+| --- | --- |
+| Start to first output, for each tool | that of Windows' own tool on the same machine |
+| Processor time while a tool waits for the network | none in ten seconds |
+| Memory while a tool reads a large input | does not grow with the input |
+| Size of each program | as measured, plus a tenth |
+
+**Phase:** 1
+**Needs:** windows-host
+**Surface:** no
+**Threat model:** other programs that use the computer; an input without an end; a server that never answers; a missing or absurd limit.
+
+**Build order:**
+
+1. Write the limits. Done when: a missing one fails the build.
+2. Measure every tool. Done when: each passes and each planted fault fails.
+
+- [ ] Write the limits in `app.json`, one row for each tool. Done when: a tool without limits fails the build. Cheaper substitute: numbers in a document.
+- [ ] Measure start, waiting and memory in `tests/test_limits.py`, beside Windows' own tool. Done when: each finished tool passes on inputs of 1 MB and 1 GB. Cheaper substitute: one tool.
+- [ ] Prove the check with planted faults: a wait of 60 ms, a loop that never sleeps, a buffer that grows with its input. Done when: each fails with the name of its limit. Cheaper substitute: a check that only passes.
+- [ ] Commit: `tests: speed and resource limits`
+
+**Test checkpoint:** `python3 ../SDK/tools/prove.py .` exits 0 after the commit and the new tests fail when their production change is reverted.
 
 ## Verification
 
