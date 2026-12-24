@@ -306,7 +306,7 @@
     },
     ".conclave/reviewers.toml": {
       "kit": "reviewer",
-      "sha256": "2e70bd0e31192550125f73d311b6a2275a1f72de77c09068335a017116ae54f1"
+      "sha256": "598b32558fa02f5604bd60e34b05d83c6ac3997283ce94683257ff4c4b4b3e16"
     },
     ".conclave/unattended.json": {
       "kit": "unattended",
@@ -342,7 +342,7 @@
     },
     "docs/completion-review-prompt.md": {
       "kit": "reviewer",
-      "sha256": "9e4b575e6d2f79e92158bdb48b60ef5a8e4512446b6791b34d306d732cd2f814"
+      "sha256": "cd6a02961f7235981ab44a470f0f921b25f4828f2850e8f5e523176a89dd766c"
     },
     "docs/design-check-prompt.md": {
       "kit": "todo",
@@ -354,7 +354,7 @@
     },
     "docs/plan-review-prompt.md": {
       "kit": "reviewer",
-      "sha256": "610a50d58260f61806ce085190443567639332004ffb2f1bc016c783e60b6f0d"
+      "sha256": "a1e9f738a108d3d741ca32510fcb84dc84d2d931343f85f09f7ba4bfeabc579a"
     },
     "docs/reconciliation-review-prompt.md": {
       "kit": "reviewer",
@@ -450,7 +450,7 @@
     },
     "scripts/review_pin.py": {
       "kit": "reviewer",
-      "sha256": "69fbeceb76dc9116e56d9a1dd7401c348c9d1bac9e86615130de3eeddb2e50af"
+      "sha256": "803377b8435ea1ae05c8bfd84ba133b92fbbcac54edab14073a34caf0d91f8e9"
     },
     "scripts/run-kit-tests.py": {
       "kit": "todo",
@@ -498,7 +498,7 @@
     },
     "scripts/tests/test_review_pin.py": {
       "kit": "reviewer",
-      "sha256": "1efc7586e4284d4df5455fddba960e166353f78941e7f0f31173c120df2cb3e6"
+      "sha256": "cb6b25e0e25c7b9475558f0633871293567b695c831d05fc5496a2d361647766"
     },
     "scripts/tests/test_review_prompt.py": {
       "kit": "reviewer",
@@ -603,7 +603,7 @@
         "codex"
       ],
       "host": null,
-      "sdk_commit": "aab8e75de9a7253a9bbc5ddbda7c800360346498"
+      "sdk_commit": "19a48176923f66a2ca0b1e923fd9f6028a8d8847"
     },
     "todo": {
       "agents": [
