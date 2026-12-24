@@ -66,7 +66,7 @@
     },
     ".agents/skills/review-todo-section/SKILL.md": {
       "kit": "todo",
-      "sha256": "c9f276d1f0e1cef8f6359256402dd1322ef2c5df5d174b4d3b0b6cfdf4d905c5"
+      "sha256": "3e44233cab8a91379479f36457df77eb9283c263714dbc873793be3ec066d824"
     },
     ".agents/skills/unattended-run/SKILL.md": {
       "kit": "unattended",
@@ -158,7 +158,7 @@
     },
     ".claude/skills/review-todo-section/SKILL.md": {
       "kit": "todo",
-      "sha256": "c09ecb5f19f0fa89b780a9277247ac6b041ed1f5d9f481554340782dd1e0bb97"
+      "sha256": "e5965a850e5f84437fa3b018401d078b000cc2ae93a4ac2e83c5cffc67f9ed25"
     },
     ".claude/skills/unattended-run/SKILL.md": {
       "kit": "unattended",
@@ -274,7 +274,7 @@
     },
     ".codex/skills/review-todo-section/SKILL.md": {
       "kit": "todo",
-      "sha256": "9d94957f61f308287346f5274ff0cb9105cb03a079e0408761c6e238dda29e5c"
+      "sha256": "2718cd552718fe7f253a93d79962c16e3e09fa3f74f456af8f166af5ed7b2a97"
     },
     ".codex/skills/review-todo-section/agents/openai.yaml": {
       "kit": "todo",
@@ -612,7 +612,7 @@
         "codex"
       ],
       "host": null,
-      "sdk_commit": "aab8e75de9a7253a9bbc5ddbda7c800360346498"
+      "sdk_commit": "19a48176923f66a2ca0b1e923fd9f6028a8d8847"
     },
     "unattended": {
       "agents": [

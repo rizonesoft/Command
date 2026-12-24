@@ -151,6 +151,7 @@ The lens vocabulary, for both schedules:
 | ---- | ---- |
 | `plan` | Will the section as written produce a 100% complete feature? (plan review only) |
 | `plan-delivery` | Does the build deliver every planned item, with nothing quietly narrowed? |
+| `excellence` | Is the result better than the strongest product a user could pick instead, named on a `COMPETITOR:` line? |
 | `adversarial` | How does this fail on hostile input, races, aborts, automation or links? |
 | `consistency` | Does it match the module rules, naming, shared components and settings? |
 | `integration` | Do callers and consumers still hold, with every contract kept? |
