@@ -342,7 +342,7 @@
     },
     "docs/completion-review-prompt.md": {
       "kit": "reviewer",
-      "sha256": "cd6a02961f7235981ab44a470f0f921b25f4828f2850e8f5e523176a89dd766c"
+      "sha256": "679701b4a3a6fa7bcad42d46b361c285c344f4b1dec6ebea4dc0ae98740dee21"
     },
     "docs/design-check-prompt.md": {
       "kit": "todo",
@@ -450,7 +450,7 @@
     },
     "scripts/review_pin.py": {
       "kit": "reviewer",
-      "sha256": "803377b8435ea1ae05c8bfd84ba133b92fbbcac54edab14073a34caf0d91f8e9"
+      "sha256": "f245e1d7da34b7a7b5efdfddf71f4a2520bee54dc9885a935f18bd6ff141a986"
     },
     "scripts/run-kit-tests.py": {
       "kit": "todo",
@@ -498,7 +498,7 @@
     },
     "scripts/tests/test_review_pin.py": {
       "kit": "reviewer",
-      "sha256": "cb6b25e0e25c7b9475558f0633871293567b695c831d05fc5496a2d361647766"
+      "sha256": "cd8f74ac460975fc9806cfe54b4436d694b845e679ec7df345003f144880994f"
     },
     "scripts/tests/test_review_prompt.py": {
       "kit": "reviewer",
@@ -603,7 +603,7 @@
         "codex"
       ],
       "host": null,
-      "sdk_commit": "19a48176923f66a2ca0b1e923fd9f6028a8d8847"
+      "sdk_commit": "efcd76091c2bf1e1407573a91f3015bfd5ed6e95"
     },
     "todo": {
       "agents": [

@@ -527,7 +527,8 @@ LENSES = {
 }
 # A lens whose verdict alone does not show that its question was answered: the line that shows it. Of 748 completion
 # reviews read on 2026-12-24, 172 named a competitor and 158 said that they had not compared.
-LENS_EVIDENCE = {"excellence": re.compile(r"^[`*]*COMPETITOR:[`*]* *\S", re.M)}
+LENS_EVIDENCE = {"excellence": re.compile(
+    r"^[ \t]*[`*]*COMPETITOR:[`* \t]*(?!none[`*.,; \t]*$)[^`*\s]", re.M | re.I)}
 # The lenses a pass has only for a section with a surface (`lenses_for`), so the pass does not always have them and a
 # conditional entry may give them to it by path as well.
 SURFACE_GATED = {"round": ("design",)}

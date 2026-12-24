@@ -548,8 +548,10 @@ class ThreePass(Cases):
         lenses = ["record", "excellence"]
         reply = "LENS record: clean\nLENS excellence: clean\nHIGHEST: none\nCOMPLETION: complete"
         self.assertEqual(review_pin.missing_lens_verdicts(lenses, reply), ["excellence"])
-        self.assertEqual(review_pin.missing_lens_verdicts(lenses, "COMPETITOR:\n" + reply), ["excellence"])
-        for line in ("COMPETITOR: Good Sudoku 1.9", "`COMPETITOR: none, a build rule`", "**COMPETITOR:** Adobe Fonts"):
+        for line in ("COMPETITOR:", "**COMPETITOR:**", "`COMPETITOR:`", "COMPETITOR: none", "`COMPETITOR: none.`"):
+            self.assertEqual(review_pin.missing_lens_verdicts(lenses, f"{line}\n{reply}"), ["excellence"], line)
+        for line in ("COMPETITOR: Good Sudoku 1.9", "`COMPETITOR: none, a build rule`", "**COMPETITOR:** Adobe Fonts",
+                     "  COMPETITOR: Nonesuch 2"):
             self.assertEqual(review_pin.missing_lens_verdicts(lenses, f"{line}\n{reply}"), [], line)
 
     def test_a_reply_owes_one_verdict_line_per_lens(self):

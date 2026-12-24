@@ -37,7 +37,7 @@ When the review is of a TODO section, that section is stamped after its review: 
 
 ## Part 2: excellence
 
-The project must do each job better than the alternatives, not only reach parity. For this feature, name the strongest product a user could pick instead on a line of its own, `COMPETITOR: <product and version>` (the governing documents may name one; never the approved design, a reference picture, a library or an earlier version of this project), say what you know of how it does the same job, then list each concrete way the delivered feature falls short of beating it:
+The project must do each job better than the alternatives, not only reach parity. For this feature, name the strongest product a user could pick instead on a line of its own, `COMPETITOR: <product and version>`, or `COMPETITOR: none, <why>` only where no user or program meets the result (the governing documents may name one; never the approved design, a reference picture, a library or an earlier version of this project), say what you know of how it does the same job, then list each concrete way the delivered feature falls short of beating it:
 
 - Speed: time to first result, time on a large or damaged file, work done on the UI thread.
 - Steps: clicks, keystrokes and dialogs for the common case, counted against the competitor's.
