@@ -370,7 +370,7 @@
     },
     "docs/unattended-prompt.md": {
       "kit": "unattended",
-      "sha256": "c26bba11e2b5e3acfb79ce36cd2ac93d3801fdcf1b4a0afe5062b53968fc32f1"
+      "sha256": "a52b522db6516e449dbfaf6c6ebdab2741140674e4615c86086f10e82d3fb316"
     },
     "docs/unattended-run.md": {
       "kit": "unattended",
@@ -478,7 +478,7 @@
     },
     "scripts/tests/test_preflight.py": {
       "kit": "unattended",
-      "sha256": "8112247b2b6e383188ee27671a100ced5d74efe3ecb5e77917e2efea7a63a93d"
+      "sha256": "572e20eca74a83e66f24c91d47aaa673d0ec3209931daca376cd91059c6b9e4a"
     },
     "scripts/tests/test_project_shortcuts.py": {
       "kit": "launchers",
@@ -506,7 +506,7 @@
     },
     "scripts/tests/test_run.py": {
       "kit": "unattended",
-      "sha256": "24a15ecfc6cd6a81d412ef0fccfa22b709256411d9071c0f18fd6bfcb2c5dcdf"
+      "sha256": "e44c87f74966d28f219851c37e190b6bf5c81d98acdccef372e39601662547aa"
     },
     "scripts/tests/test_run_kit_tests.py": {
       "kit": "todo",
@@ -538,7 +538,7 @@
     },
     "scripts/unattended-preflight.py": {
       "kit": "unattended",
-      "sha256": "3ab9175dcff32dbdd214e054ef5909cb1713beadfaa45fb6ce5cbe7c0119139a"
+      "sha256": "4b26f53a1ec7114f6b4e12d5ef26357278626deac5f981d54d91e253d0ea310c"
     },
     "scripts/unattended-run.py": {
       "kit": "unattended",
@@ -621,7 +621,7 @@
         "codex"
       ],
       "host": null,
-      "sdk_commit": "374f472fec858d969263417e40561cec6bf8f53d"
+      "sdk_commit": "aab8e75de9a7253a9bbc5ddbda7c800360346498"
     }
   },
   "schema_version": 1
