@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # plan-advice.sh <todo-path> <section> -- one look at a section's plan before it is built, by the other engine:
-# Gemini 4 Neon for a section Claude builds, Claude Opus 5.5 for one a Gemini lane builds. High effort, always.
-# Both run through agy on the Antigravity allowance; Opus falls back to the Claude subscription.
+# Gemini 4 Neon for a section Claude builds, the newest Claude Opus for one a Gemini lane builds. High effort, always.
+# Gemini runs through agy, Opus through Claude Code: agy still offers Opus 5.5 only (operator, 2026-12-24).
 #
 # Advice only (owner, 2026-12-10; first built in impossible-os): it is no review pass, writes no receipt, and always
 # exits 0, so a slow, absent or failing adviser never holds the run. Once per section: a second call prints the
@@ -14,7 +14,7 @@ SECS=${PLAN_ADVICE_SECS:-1800}
 if { [ -n "${CLAUDECODE:-}" ] && [ "${RUN_ENGINE:-claude}" = claude ]; } || [ "${RUN_ENGINE:-}" = codex ]; then
     MODEL=gemini-4-neon POOL='Gemini Models'
 else
-    MODEL=claude-opus-5-5 POOL='Claude and GPT models'
+    MODEL=claude-opus POOL=
 fi
 DIR=$(git rev-parse --git-common-dir)/plan-advice
 OUT=$DIR/$(printf '%s' "${TODO%.md}" | tr -c 'A-Za-z0-9-' '_')-s$N-$MODEL.md
@@ -56,7 +56,6 @@ with_agy() {    # the last tenth of the week's allowance is left for the lanes; 
 }
 
 with_claude() {
-    [ "$MODEL" = claude-opus-5-5 ] || return 1
     ask claude -p --safe-mode --model opus --effort high --tools Read,Grep,Glob --no-session-persistence "$PROMPT"
 }
 
@@ -71,5 +70,5 @@ Answer only what would make the plan wrong, unsafe, unbuildable, or more complic
 4. Can a listed check pass while the feature is broken?
 At most 6 findings, most serious first, each 1 to 3 sentences with the smallest change that fixes it. No praise, no style remarks. Say \"nothing found\" if so."
 
-if with_agy || with_claude; then mv "$TMP" "$OUT" && cat "$OUT"; else echo "plan advice: none ($WHY)"; fi
+if if [ "$MODEL" = claude-opus ]; then with_claude; else with_agy; fi; then mv "$TMP" "$OUT" && cat "$OUT"; else echo "plan advice: none ($WHY)"; fi
 exit 0
