@@ -34,7 +34,7 @@
     },
     ".agents/skills/independent-review/SKILL.md": {
       "kit": "reviewer",
-      "sha256": "c65b39005b3f0045bd00c652aef393bdc1570aca0b073fefcac007d75cc894fc"
+      "sha256": "deee45aeafa0f4259b3627a096a1b6c3a49106b299bbe2396eb217a590157e4b"
     },
     ".agents/skills/local-tool-safety/SKILL.md": {
       "kit": "base",
@@ -126,7 +126,7 @@
     },
     ".claude/skills/independent-review/SKILL.md": {
       "kit": "reviewer",
-      "sha256": "73273274648c7d7f97b4a81d6ea7698835bc2eb54ef66d21887dda14d1c50abb"
+      "sha256": "45506d4f055087360b811ebc1d425fac39f23545120f930f8a941d204d68fff8"
     },
     ".claude/skills/local-tool-safety/SKILL.md": {
       "kit": "base",
@@ -214,7 +214,7 @@
     },
     ".codex/skills/independent-review/SKILL.md": {
       "kit": "reviewer",
-      "sha256": "73273274648c7d7f97b4a81d6ea7698835bc2eb54ef66d21887dda14d1c50abb"
+      "sha256": "45506d4f055087360b811ebc1d425fac39f23545120f930f8a941d204d68fff8"
     },
     ".codex/skills/independent-review/agents/openai.yaml": {
       "kit": "reviewer",
@@ -358,7 +358,7 @@
     },
     "docs/reconciliation-review-prompt.md": {
       "kit": "reviewer",
-      "sha256": "2e4c61c35ffbcbe9c4b6217bd3b8169722247498434fd0b6fcaad54c3b0015b9"
+      "sha256": "34de37342047c67392e949da65be7a953fe707dc740a6fd3354791f351b3949e"
     },
     "docs/review-round-prompt.md": {
       "kit": "reviewer",
@@ -438,7 +438,7 @@
     },
     "scripts/review-dispatch.py": {
       "kit": "reviewer",
-      "sha256": "87139dc4d7bf697ac54bf541e2d27b11efe89cb442be27bab2608437d2d20ba4"
+      "sha256": "5f23d91e1fb30f8bc2e6976c8c3fee3601e71c28851bab6979b38ed92acb3d62"
     },
     "scripts/review-prompt.py": {
       "kit": "reviewer",
@@ -518,7 +518,7 @@
     },
     "scripts/tests/test_three_pass.py": {
       "kit": "reviewer",
-      "sha256": "13daa2377cb5e7095a248fae2cdbc14605b64364d9e582be1707da8564dc80cb"
+      "sha256": "d1346cbd3a62b427fb78e91fdd2162fc3ef6a6de2d5683f5ae1a8ed7abf6cd99"
     },
     "scripts/tests/test_unattended.py": {
       "kit": "unattended",
@@ -603,7 +603,7 @@
         "codex"
       ],
       "host": null,
-      "sdk_commit": "eb3920245d4a91546e254f97a00baa388f41e80d"
+      "sdk_commit": "aab8e75de9a7253a9bbc5ddbda7c800360346498"
     },
     "todo": {
       "agents": [
